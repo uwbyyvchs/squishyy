@@ -133,7 +133,7 @@ const inn=new THREE.Mesh(new THREE.SphereGeometry(.88,18,14),new THREE.MeshPhysi
 return g;
 }
 function make(i){switch(i){case 0:return potato();case 1:return mint();case 2:return berry();case 3:return animal('seal');case 4:return animal('bunny');case 5:return animal('pig');case 6:return bread('pretzel');case 7:return bread('pineapple');default:return animal('bunny');}}
-function gs(i){if(!states[i])states[i]={deb:[],ind:[],sy:1,sxz:1,rx:0,ry:0};return states[i];}
+function gs(i){if(!states[i])states[i]={deb:[],ind:[],rx:0,ry:0};return states[i];}
 function applyInd(mesh,inds){
 if(!mesh.geometry)return;
 const base=mesh.userData.b||(mesh.userData.b=mesh.geometry.attributes.position.array.slice());
@@ -151,7 +151,7 @@ while(root.children.length)root.remove(root.children[0]);
 while(debris.children.length)debris.remove(debris.children[0]);
 root.add(make(i));
 const s=gs(i);
-root.rotation.set(s.rx,s.ry,0);root.scale.set(s.sxz,s.sy,s.sxz);
+root.rotation.set(s.rx,s.ry,0);root.scale.set(1,1,1);
 root.children[0].children.filter(c=>c.isMesh).forEach(m=>s.ind.forEach(d=>applyInd(m,[d])));
 s.deb.forEach(o=>{const m=new THREE.Mesh(o.g,o.m);m.position.fromArray(o.p);m.rotation.fromArray(o.r);debris.add(m);});
 ui();
@@ -161,18 +161,15 @@ if(!h)return;
 const s=gs(st.model);
 const p=root.worldToLocal(h.point.clone());
 s.ind.push({x:p.x,y:p.y,z:p.z,r:strong?.68:.42,s:strong?.42:.26});
-s.sy=Math.max(.5,s.sy-(strong?.18:.09));
-s.sxz=Math.min(1.0,s.sxz);
-root.scale.set(s.sxz,s.sy,s.sxz);
 root.children[0].children.filter(c=>c.isMesh).forEach(m=>applyInd(m,s.ind));
-for(let i=0;i<(strong?8:4);i++){
-const sz=strong?.14+Math.random()*.08:.08+Math.random()*.05;
+for(let i=0;i<(strong?6:3);i++){
+const sz=strong?.08+Math.random()*.05:.05+Math.random()*.04;
 const g=new THREE.DodecahedronGeometry(sz,0);
 const m=new THREE.MeshPhysicalMaterial({color:0xd8c8a8,roughness:.2,clearcoat:.8});
 const me=new THREE.Mesh(g,m);
-me.position.copy(p).add(new THREE.Vector3((Math.random()-.5)*.3,(Math.random()-.5)*.3,.08));
+me.position.copy(p).add(new THREE.Vector3((Math.random()-.5)*.25,(Math.random()-.5)*.25,.05));
 debris.add(me);
-const d={g,m,p:me.position.toArray(),r:[0,0,0],v:[(Math.random()-.5)*.045,(Math.random()-.2)*.05,.02],done:false};
+const d={g,m,p:me.position.toArray(),r:[0,0,0],v:[(Math.random()-.5)*.03,(Math.random()-.2)*.04,.015],done:false};
 me.userData=d;s.deb.push(d);
 }
 }
@@ -198,7 +195,7 @@ document.getElementById('t-name').textContent=l.m[st.model];
 document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===st.lang));
 document.querySelectorAll('[data-bg]').forEach(b=>b.classList.toggle('on',b.dataset.bg===st.bg));
 }
-document.getElementById('reset').onclick=()=>{states[st.model]={deb:[],ind:[],sy:1,sxz:1,rx:0,ry:0};while(debris.children.length)debris.remove(debris.children[0]);load(st.model);};
+document.getElementById('reset').onclick=()=>{states[st.model]={deb:[],ind:[],rx:0,ry:0};while(debris.children.length)debris.remove(debris.children[0]);load(st.model);};
 const grid=document.getElementById('grid');
 function buildGrid(){
 grid.innerHTML='';
