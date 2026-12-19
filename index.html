@@ -140,7 +140,7 @@ const base=mesh.userData.b||(mesh.userData.b=mesh.geometry.attributes.position.a
 const a=mesh.geometry.attributes.position.array;
 for(let i=0;i<a.length;i+=3){
 let x=base[i],y=base[i+1],z=base[i+2];
-for(const d of inds){const dd=Math.hypot(x-d.x,y-d.y,z-d.z);if(dd<d.r){const f=(1-dd/d.r)*d.s,l=Math.hypot(x,y,z)||1;x-=x/l*f;y-=y/l*f;z-=z/l*f;}}
+for(const d of inds){const dd=Math.hypot(x-d.x,y-d.y,z-d.z);if(dd<d.r){const f=(1-dd/d.r)*d.s;x*=(1-f);y*=(1-f);z*=(1-f);}}
 a[i]=x;a[i+1]=y;a[i+2]=z;
 }
 mesh.geometry.attributes.position.needsUpdate=true;mesh.geometry.computeVertexNormals();
@@ -162,7 +162,7 @@ const s=gs(st.model);
 const p=root.worldToLocal(h.point.clone());
 s.ind.push({x:p.x,y:p.y,z:p.z,r:strong?.68:.42,s:strong?.42:.26});
 s.sy=Math.max(.5,s.sy-(strong?.18:.09));
-s.sxz=Math.min(1.0,s.sxz); // 不横向放大
+s.sxz=Math.min(1.0,s.sxz);
 root.scale.set(s.sxz,s.sy,s.sxz);
 root.children[0].children.filter(c=>c.isMesh).forEach(m=>applyInd(m,s.ind));
 for(let i=0;i<(strong?8:4);i++){
