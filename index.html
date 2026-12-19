@@ -138,4 +138,12 @@ const volSlider=document.getElementById('vol-slider'),volVal=document.getElement
 volSlider.addEventListener('input',()=>{state.vol=parseInt(volSlider.value,10);localStorage.setItem('squish_vol',state.vol);volVal.textContent=state.vol+'%';if(masterGain)masterGain.gain.value=state.vol/100;});
 function applyBg(){const body=document.body;if(state.bg==='pink'){body.style.background='linear-gradient(160deg,#fff5f7,#fde2e9)';body.style.color='#4a3b32';}else if(state.bg==='blue'){body.style.background='linear-gradient(160deg,#1a2a44,#0f1a2e)';body.style.color='#f0f4ff';}else{body.style.background='linear-gradient(160deg,#fffdf5,#fdf3d7 55%,#f7e6c4)';body.style.color='#4a3b32';}}
 function updateUI(){const t=I18N[state.lang];document.getElementById('app-title').textContent=t.title;document.getElementById('shelf-title').textContent=t.shelfTitle;document.getElementById('settings-title').textContent=t.settingsTitle;document.getElementById('label-lang').textContent=t.lang;document.getElementById('label-bg').textContent=t.bg;document.getElementById('label-vol').innerHTML=t.vol+': <span id="vol-val">'+state.vol+'%</span>';document.getElementById('current-name').textContent=t.models[state.currentModel];document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===state.lang));document.querySelectorAll('[data-bg]').forEach(d=>d.classList.toggle('active',d.dataset.bg===state.bg));volSlider.value=state.vol;}
-function resize(){const w=container.clientWidth,h=container.clientHeight;camera.aspect=
+function resize(){const w=container.clientWidth,h=container.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);}
+window.addEventListener('resize',resize);
+function animate(){requestAnimationFrame(animate);const ms=getModelState(state.currentModel);ms.debris.forEach(d=>{if(!d.settled){d.vel[1]-=.008;d.pos[0]+=d.vel[0];d.pos[1]+=d.vel[1];d.pos[2]+=d.vel[2];d.rot[0]+=.05;d.rot[1]+=.03;if(d.pos[1]<-1.4){d.pos[1]=-1.4;d.settled=true;}}});debrisGroup.children.forEach(m=>{const d=m.userData;if(d){m.position.fromArray(d.pos);m.rotation.set(d.rot[0],d.rot[1],d.rot[2]);}});renderer.render(scene,camera);}
+volSlider.value=state.vol;
+updateUI();applyBg();loadModel(state.currentModel);resize();animate();
+})();
+</script>
+</body>
+</html>
