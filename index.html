@@ -162,7 +162,7 @@ const s=gs(st.model);
 const p=root.worldToLocal(h.point.clone());
 s.ind.push({x:p.x,y:p.y,z:p.z,r:strong?.68:.42,s:strong?.42:.26});
 s.sy=Math.max(.5,s.sy-(strong?.18:.09));
-s.sxz=Math.min(1.4,s.sxz+(strong?.12:.06));
+s.sxz=Math.min(1.0,s.sxz); // 不横向放大
 root.scale.set(s.sxz,s.sy,s.sxz);
 root.children[0].children.filter(c=>c.isMesh).forEach(m=>applyInd(m,s.ind));
 for(let i=0;i<(strong?8:4);i++){
